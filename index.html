@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Constructor de Prompts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #227fcd;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 650px;
+      margin: 30px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .header img {
+      width: 90px;
+      margin-right: 15px;
+    }
+    h2 {
+      margin: 0;
+      color: #227fcd;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #227fcd;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #185a91;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px dashed #227fcd;
+      border-radius: 8px;
+      background: #f9f9f9;
+      min-height: 100px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="LOGO_San Agustín Consultora Virtual.png" alt="Logo">
+      <h2>Constructor de Prompts</h2>
+    </div>
+
+    <label>Modelo IA Generativa:</label>
+    <select id="modelo">
+      <option value=""></option>
+      <option>ChatGPT</option>
+      <option>Gemini</option>
+      <option>Copilot</option>
+    </select>
+
+    <label>Contenido educativo:</label>
+    <textarea id="contenido"></textarea>
+
+    <label>Taxonomía de Bloom:</label>
+    <select id="verbo">
+      <option value=""></option>
+      <option>Recordar - Identificar</option>
+      <option>Recordar - Definir</option>
+      <option>Recordar - Enumerar</option>
+      <option>Comprender - Explicar</option>
+      <option>Comprender - Interpretar</option>
+      <option>Comprender - Resumir</option>
+      <option>Aplicar - Usar</option>
+      <option>Aplicar - Ejecutar</option>
+      <option>Aplicar - Implementar</option>
+      <option>Analizar - Diferenciar</option>
+      <option>Analizar - Organizar</option>
+      <option>Analizar - Comparar</option>
+      <option>Evaluar - Justificar</option>
+      <option>Evaluar - Criticar</option>
+      <option>Evaluar - Valorar</option>
+      <option>Crear - Diseñar</option>
+      <option>Crear - Producir</option>
+      <option>Crear - Planear</option>
+    </select>
+
+    <label>Cantidad de palabras:</label>
+    <select id="cantidad">
+      <option value=""></option>
+      <option>Menos de 100</option>
+      <option>100 - 200</option>
+      <option>200 - 400</option>
+      <option>Más de 400</option>
+    </select>
+
+    <label>Tono del texto:</label>
+    <select id="tono">
+      <option value=""></option>
+      <option>Académico</option>
+      <option>Motivador</option>
+      <option>Creativo</option>
+      <option>Formal</option>
+      <option>Informal</option>
+      <option>Divulgativo</option>
+    </select>
+
+    <label>Tipo de ilustración:</label>
+    <select id="ilustracion">
+      <option value=""></option>
+      <option>Minimalista</option>
+      <option>Infografía educativa</option>
+      <option>Ilustración plana (flat design)</option>
+      <option>Doodle / Boceto a mano</option>
+      <option>Acuarela digital</option>
+      <option>Realista / Fotográfico</option>
+      <option>Caricatura / Cartoon</option>
+      <option>Pixel art</option>
+      <option>3D estilizado</option>
+      <option>Collage digital</option>
+      <option>Line art (solo contornos)</option>
+      <option>Iconografía</option>
+      <option>Estilo cómic</option>
+      <option>Estilo manga / anime</option>
+      <option>Vintage / retro</option>
+      <option>Abstracto geométrico</option>
+      <option>Tipográfico</option>
+      <option>Estilo infantil</option>
+      <option>Estilo profesional corporativo</option>
+    </select>
+
+    <label>Colores a incluir:</label>
+    <input type="color" id="color1">
+    <input type="color" id="color2">
+    <input type="color" id="color3">
+
+    <label>Genera un prompt para Leonardo IA:</label>
+    <select id="leonardo">
+      <option value=""></option>
+      <option>Estilo fotorrealista</option>
+      <option>Estilo cartoon</option>
+      <option>Estilo anime</option>
+      <option>Estilo pintura al óleo</option>
+      <option>Estilo acuarela</option>
+      <option>Estilo futurista cyberpunk</option>
+      <option>Estilo pixel art</option>
+      <option>Estilo 3D hiperrealista</option>
+      <option>Estilo collage artístico</option>
+      <option>Estilo profesional corporativo</option>
+    </select>
+
+    <div class="buttons">
+      <button onclick="generarPrompt()">Generar Prompt</button>
+      <button onclick="copiarPrompt()">Copiar</button>
+      <button onclick="limpiarCampos()">Limpiar Todo</button>
+    </div>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function generarPrompt() {
+      const modelo = document.getElementById("modelo").value;
+      const contenido = document.getElementById("contenido").value;
+      const verbo = document.getElementById("verbo").value;
+      const cantidad = document.getElementById("cantidad").value;
+      const tono = document.getElementById("tono").value;
+      const ilustracion = document.getElementById("ilustracion").value;
+      const leonardo = document.getElementById("leonardo").value;
+
+      const color1 = document.getElementById("color1").value;
+      const color2 = document.getElementById("color2").value;
+      const color3 = document.getElementById("color3").value;
+
+      let prompt = `📘 Contenido educativo: ${contenido}\n`;
+      prompt += `🎯 Taxonomía de Bloom: ${verbo}\n`;
+      prompt += `🖊️ Cantidad de palabras: ${cantidad}\n`;
+      prompt += `🎭 Tono del texto: ${tono}\n`;
+      prompt += `🎨 Tipo de ilustración: ${ilustracion}\n`;
+      prompt += `🌈 Colores a incluir: ${color1}, ${color2}, ${color3}\n`;
+      prompt += `🤖 Modelo IA seleccionado: ${modelo}\n`;
+      if (leonardo) {
+        prompt += `🎨 Leonardo IA: ${leonardo}\n`;
+      }
+
+      document.getElementById("resultado").innerText = prompt;
+    }
+
+    function copiarPrompt() {
+      const texto = document.getElementById("resultado").innerText;
+      navigator.clipboard.writeText(texto);
+      alert("Prompt copiado al portapapeles ✅");
+    }
+
+    function limpiarCampos() {
+      document.querySelectorAll("input, textarea, select").forEach(el => el.value = "");
+      document.getElementById("resultado").innerText = "";
+    }
+  </script>
+</body>
+</html>
